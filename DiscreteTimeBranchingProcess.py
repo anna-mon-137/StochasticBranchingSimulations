@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 initialMutantCount = 50
 initialWTCount = 50
 nGenerations = 100
-selectionCoefficient = 0.02 #Default is zero, positive=advantageous, negative=not advantageous
+selectionCoefficient = 0 #Default is zero, positive=advantageous, negative=not advantageous
 
 def main():
   makeGraph(makeBranch())
@@ -27,6 +27,8 @@ def makeGraph(generation):
   x=np.arange(nGenerations)
   plt.plot(x,generation[:,0], label="Mutant")
   plt.plot(x,generation[:,1], label="WT")
+  plt.xlabel("Generation")
+  plt.ylabel("Number of individuals")
   plt.legend()
   plt.show()
   
